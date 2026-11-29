@@ -2,6 +2,15 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
+  <script>
+    // Static-hosting safety: editing is available only in the local admin copy.
+    // GitHub Pages, Google Sites and other hosted origins automatically use visitor mode.
+    (function () {
+      const localAdmin = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
+      if (!localAdmin) document.documentElement.classList.add('public-view');
+      window.__VHN_LOCAL_ADMIN__ = localAdmin;
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Van Huy Nguyen | 2D Materials &amp; Quantum Transport Lab</title>
 
@@ -338,7 +347,12 @@
     .public-view [data-owner-control], .public-view .edit-only,
     .public-view [onclick*="toggleEditMode"], .public-view #crud-modal,
     .public-view #appearance-drawer, .public-view #appearance-backdrop,
-    .public-view #sync-modal, .public-view #sync-backdrop { display:none !important; }
+    .public-view #sync-modal, .public-view #sync-backdrop,
+    .public-view button[onclick*="openCrudModal"],
+    .public-view button[onclick*="openSyncModal"],
+    .public-view button[onclick*="openAutoSyncModal"],
+    .public-view button[onclick*="runSyncNow"],
+    .public-view button[onclick*="toggleAppearanceDrawer"] { display:none !important; }
 
   </style>
 </head>
@@ -2277,6 +2291,7 @@
         },
 
         toggleEditMode() {
+          if (!window.__VHN_LOCAL_ADMIN__ || document.documentElement.classList.contains('public-view')) return false;
           this.editMode = !this.editMode;
           document.body.classList.toggle('edit-mode', this.editMode);
           document.getElementById('owner-dock').classList.toggle('hidden', !this.editMode);
@@ -2287,6 +2302,10 @@
         },
 
         setupInlineEditing() {
+          if (!window.__VHN_LOCAL_ADMIN__ || document.documentElement.classList.contains('public-view')) {
+            document.querySelectorAll('[data-editable]').forEach(el => { el.contentEditable = 'false'; });
+            return false;
+          }
           document.querySelectorAll('[data-editable]').forEach(el => {
             el.contentEditable = this.editMode ? 'true' : 'false';
             if (!el.dataset.inlineBound) {
@@ -4770,7 +4789,7 @@
 
           const htmlOutput = '<!DOCTYPE html>\n' + clone.outerHTML;
           this.downloadFile('index.html', htmlOutput, 'text/html;charset=utf-8');
-          this.toast('Public visitor version exported. Owner controls excluded.');
+          this.toast('Public visitor version exported. Upload this file, not the local admin master.');
         },
 
         backupJSON() {
