@@ -843,8 +843,7 @@
         <button onclick="VHNApp.toggleAppearanceDrawer()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[0.8rem] font-medium">Themes &amp; Design</button>
         <button onclick="VHNApp.openAutoSyncModal('live')" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[0.8rem] font-medium">Auto-Sync Hub</button>
         <button onclick="VHNApp.openSyncModal()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[0.8rem] font-medium">Metrics &amp; Import</button>
-        <button onclick="VHNApp.exportStandaloneHTML()" class="px-3.5 py-1.5 rounded-lg accent-bg hover:opacity-90 text-[0.8rem] font-semibold">Export Public index.html</button>
-        <button onclick="VHNApp.exportAdminBackup()" class="px-3.5 py-1.5 rounded-lg border border-current/20 hover:bg-black/5 text-[0.8rem] font-semibold">Backup Admin HTML</button>
+        <button onclick="VHNApp.exportStandaloneHTML()" class="px-3.5 py-1.5 rounded-lg accent-bg hover:opacity-90 text-[0.8rem] font-semibold">Export index.html</button>
         <button onclick="VHNApp.backupJSON()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[0.8rem] font-medium">Backup JSON</button>
         <label class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-[0.8rem] font-medium cursor-pointer">
           Restore JSON
@@ -2954,7 +2953,7 @@
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
-          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          URL.revokeObjectURL(url);
         },
 
         exportWord() {
@@ -4791,20 +4790,6 @@
           const htmlOutput = '<!DOCTYPE html>\n' + clone.outerHTML;
           this.downloadFile('index.html', htmlOutput, 'text/html;charset=utf-8');
           this.toast('Public visitor version exported. Upload this file, not the local admin master.');
-        },
-
-        exportAdminBackup() {
-          this.closeModals();
-          const clone = document.documentElement.cloneNode(true);
-          clone.classList.remove('public-view', 'edit-mode');
-          const stateScript = clone.querySelector('#vhn-saved-state');
-          if (stateScript) {
-            const safeJSON = JSON.stringify(this.state).replace(/<\/script/gi, '<\\/script>');
-            stateScript.textContent = `\n    window.__VHN_SAVED_STATE__ = ${safeJSON};\n  `;
-          }
-          const htmlOutput = '<!DOCTYPE html>\n' + clone.outerHTML;
-          this.downloadFile('admin-master-backup.html', htmlOutput, 'text/html;charset=utf-8');
-          this.toast('Admin backup exported. Keep this file private and edit it locally.');
         },
 
         backupJSON() {
