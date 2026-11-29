@@ -2,15 +2,6 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <script>
-    // Static-hosting safety: editing is available only in the local admin copy.
-    // GitHub Pages, Google Sites and other hosted origins automatically use visitor mode.
-    (function () {
-      const localAdmin = location.protocol === 'file:' || ['localhost', '127.0.0.1'].includes(location.hostname);
-      if (!localAdmin) document.documentElement.classList.add('public-view');
-      window.__VHN_LOCAL_ADMIN__ = localAdmin;
-    })();
-  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Van Huy Nguyen | 2D Materials &amp; Quantum Transport Lab</title>
 
@@ -258,18 +249,6 @@
     .hero-img-anim {
       animation: heroFade 0.65s ease-out forwards;
     }
-    /* Keep hero artwork at its natural dimensions. Only constrain oversized images. */
-    .hero-original-size {
-      position: absolute;
-      inset: 0;
-      margin: auto;
-      width: auto;
-      height: auto;
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      object-position: center;
-    }
 
     /* Subtle Scrollbar */
     ::-webkit-scrollbar { width: 9px; height: 9px; }
@@ -307,57 +286,9 @@
         text-decoration: none !important;
       }
     }
-
-
-    /* ============================================================
-       PREMIUM MOTION LAYER — restrained academic visual language
-       ============================================================ */
-    :root { --motion-ease: cubic-bezier(.22,.68,0,1); --motion-duration: 720ms; }
-    html { scroll-padding-top: 6rem; }
-    body { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-    .premium-progress { position: fixed; inset: 0 auto auto 0; width: 0; height: 3px; z-index: 120; background: linear-gradient(90deg, var(--accent-color), #69c5bd, #d4b879); box-shadow: 0 0 14px color-mix(in srgb, var(--accent-color) 45%, transparent); }
-    #hero-section { isolation: isolate; box-shadow: 0 28px 80px rgba(15,23,42,.16); }
-    #hero-section::before { content: ''; position:absolute; inset:-35%; z-index:11; pointer-events:none; opacity:.24; background: radial-gradient(circle at 22% 32%, rgba(120,220,210,.42), transparent 28%), radial-gradient(circle at 78% 68%, rgba(115,160,230,.30), transparent 30%); animation: heroAtmosphere 18s ease-in-out infinite alternate; }
-    #hero-section::after { content:''; position:absolute; inset:0; z-index:11; pointer-events:none; opacity:.12; background-image: linear-gradient(rgba(255,255,255,.13) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.13) 1px, transparent 1px); background-size:52px 52px; mask-image:linear-gradient(115deg, transparent 8%, #000 48%, transparent 92%); animation: latticeDrift 34s linear infinite; }
-    #hero-section > * { position: relative; }
-    .surface-card { transition: transform 420ms var(--motion-ease), box-shadow 420ms var(--motion-ease), border-color 300ms ease, background-color 220ms ease; }
-    .surface-card:hover { transform: translateY(-4px); box-shadow: 0 18px 44px rgba(15,23,42,.085); border-color: color-mix(in srgb, var(--accent-color) 32%, var(--border-color)); }
-    .nav-tab, .ui-btn, .accent-bg, .meta-pill { transition: all 260ms var(--motion-ease); }
-    .nav-tab:hover { transform: translateY(-1px); }
-    .accent-bg:hover { box-shadow: 0 8px 24px color-mix(in srgb, var(--accent-color) 25%, transparent); transform: translateY(-1px); }
-    .premium-reveal { opacity:0; transform:translate3d(0,24px,0); transition: opacity 780ms var(--motion-ease), transform 780ms var(--motion-ease); }
-    .premium-reveal.is-visible { opacity:1; transform:translate3d(0,0,0); }
-    .premium-reveal[data-reveal-delay="1"] { transition-delay:90ms; }
-    .premium-reveal[data-reveal-delay="2"] { transition-delay:180ms; }
-    .premium-reveal[data-reveal-delay="3"] { transition-delay:270ms; }
-    .premium-number { font-variant-numeric:tabular-nums; }
-    .tab-panel:not(.hidden) { animation: panelEnter 480ms var(--motion-ease) both; }
-    #gallery-grid img { transition: transform 700ms var(--motion-ease), filter 500ms ease; }
-    #gallery-grid > *:hover img { transform:scale(1.045); filter:saturate(1.08); }
-    @keyframes heroAtmosphere { from { transform:translate3d(-2%,1%,0) scale(.96) rotate(-2deg); } to { transform:translate3d(2%,-1%,0) scale(1.08) rotate(2deg); } }
-    @keyframes latticeDrift { from { background-position:0 0; } to { background-position:104px 104px; } }
-    @keyframes panelEnter { from { opacity:0; transform:translateY(9px); } to { opacity:1; transform:translateY(0); } }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
-      .premium-reveal { opacity:1; transform:none; }
-    }
-
-    /* Public export: editor controls are excluded from the visitor interface */
-    .public-view #owner-dock, .public-view #edit-studio-btn,
-    .public-view [data-owner-control], .public-view .edit-only,
-    .public-view [onclick*="toggleEditMode"], .public-view #crud-modal,
-    .public-view #appearance-drawer, .public-view #appearance-backdrop,
-    .public-view #sync-modal, .public-view #sync-backdrop,
-    .public-view button[onclick*="openCrudModal"],
-    .public-view button[onclick*="openSyncModal"],
-    .public-view button[onclick*="openAutoSyncModal"],
-    .public-view button[onclick*="runSyncNow"],
-    .public-view button[onclick*="toggleAppearanceDrawer"] { display:none !important; }
-
   </style>
 </head>
 <body>
-  <div id="premium-progress" class="premium-progress" aria-hidden="true"></div>
 
   <!-- ========================================================= -->
   <!-- STICKY NAVIGATION BAR                                     -->
@@ -409,7 +340,7 @@
           </button>
 
           <!-- Owner Studio Toggle -->
-          <button onclick="VHNApp.toggleEditMode()" id="edit-studio-btn" data-owner-control class="px-3.5 py-2 rounded-xl text-[0.82rem] font-semibold accent-bg hover:opacity-90 transition flex items-center gap-1.5">
+          <button onclick="VHNApp.toggleEditMode()" id="edit-studio-btn" class="px-3.5 py-2 rounded-xl text-[0.82rem] font-semibold accent-bg hover:opacity-90 transition flex items-center gap-1.5">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
             <span id="edit-studio-label" class="hidden sm:inline">Owner Studio</span>
           </button>
@@ -833,7 +764,7 @@
   <!-- ========================================================= -->
   <!-- FLOATING OWNER STUDIO DOCK (Visible in Edit Mode)         -->
   <!-- ========================================================= -->
-  <div id="owner-dock" data-owner-control class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[96vw] max-w-5xl">
+  <div id="owner-dock" class="hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50 w-[96vw] max-w-5xl">
     <div class="rounded-2xl shadow-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-2.5 border" style="background-color: #0f172a; color: #f8fafc; border-color: #334155;">
       <div class="flex items-center gap-2.5">
         <span class="px-2.5 py-1 rounded-lg text-[0.76rem] mono-font font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">OWNER STUDIO</span>
@@ -2291,7 +2222,6 @@
         },
 
         toggleEditMode() {
-          if (!window.__VHN_LOCAL_ADMIN__ || document.documentElement.classList.contains('public-view')) return false;
           this.editMode = !this.editMode;
           document.body.classList.toggle('edit-mode', this.editMode);
           document.getElementById('owner-dock').classList.toggle('hidden', !this.editMode);
@@ -2302,10 +2232,6 @@
         },
 
         setupInlineEditing() {
-          if (!window.__VHN_LOCAL_ADMIN__ || document.documentElement.classList.contains('public-view')) {
-            document.querySelectorAll('[data-editable]').forEach(el => { el.contentEditable = 'false'; });
-            return false;
-          }
           document.querySelectorAll('[data-editable]').forEach(el => {
             el.contentEditable = this.editMode ? 'true' : 'false';
             if (!el.dataset.inlineBound) {
@@ -2383,7 +2309,7 @@
           const slide = slides[this.currentSlide];
 
           document.getElementById('hero-slides-bg').innerHTML =
-            `<img src="${this.escapeAttr(slide.image)}" alt="" class="hero-original-size hero-img-anim" />`;
+            `<img src="${this.escapeAttr(slide.image)}" alt="" class="w-full h-full object-cover hero-img-anim" />`;
           document.getElementById('hero-slide-tag').textContent = slide.tag || 'RESEARCH';
           document.getElementById('hero-slide-title').textContent = slide.title || '';
           document.getElementById('hero-slide-caption').textContent = slide.caption || '';
@@ -2619,28 +2545,9 @@
             return;
           }
 
-          // Group the publication list by year for easier scanning.
-          // Keep the selected sort order within each year (including citation sorting).
-          const years = [...new Set(list.map(p => String(p.year || 'Other')))]
-            .sort((a, b) => {
-              if (a === 'Other') return 1;
-              if (b === 'Other') return -1;
-              return sort === 'oldest' ? Number(a) - Number(b) : Number(b) - Number(a);
-            });
-
-          const rankById = new Map(list.map((p, idx) => [p.id, sort === 'oldest' ? idx + 1 : list.length - idx]));
-          container.innerHTML = years.map(year => {
-            const yearPapers = list.filter(p => String(p.year || 'Other') === year);
-            const cards = yearPapers.map(p => this.buildPublicationCardHTML(p, rankById.get(p.id), false)).join('');
-            return `
-              <section class="publication-year-group space-y-4" aria-label="Publications ${year}">
-                <div class="publication-year-heading flex items-center gap-4 pt-5 pb-1">
-                  <h3 class="heading-font text-2xl sm:text-3xl font-bold tracking-tight accent-text">${year}</h3>
-                  <span class="text-[0.76rem] mono-font text-mut">${yearPapers.length} ${yearPapers.length === 1 ? 'PAPER' : 'PAPERS'}</span>
-                  <div class="h-px flex-1" style="background:var(--border-color)"></div>
-                </div>
-                <div class="space-y-4">${cards}</div>
-              </section>`;
+          container.innerHTML = list.map((p, idx) => {
+            const num = sort === 'oldest' ? idx + 1 : list.length - idx;
+            return this.buildPublicationCardHTML(p, num, false);
           }).join('');
         },
 
@@ -3211,8 +3118,7 @@
             }))
           ];
 
-          const visibleItems = document.documentElement.classList.contains('public-view') ? items.filter(i => !['Sync', 'Deploy', 'Design', 'Studio', 'Theme'].includes(i.type)) : items;
-          const filtered = q ? visibleItems.filter(i => i.label.toLowerCase().includes(q) || i.type.toLowerCase().includes(q)) : visibleItems.slice(0, 10);
+          const filtered = q ? items.filter(i => i.label.toLowerCase().includes(q) || i.type.toLowerCase().includes(q)) : items.slice(0, 10);
           this._cmdList = filtered;
           document.getElementById('cmd-results').innerHTML = filtered.length
             ? filtered.map((it, i) => `
@@ -4759,37 +4665,36 @@
            STANDALONE index.html EXPORT, BACKUP & RESET
            ------------------------------------------------------ */
         exportStandaloneHTML() {
+          const wasEdit = this.editMode;
           this.closeModals();
-          const clone = document.documentElement.cloneNode(true);
-          clone.classList.add('public-view');
-          clone.classList.remove('edit-mode');
+          if (wasEdit) {
+            document.body.classList.remove('edit-mode');
+            document.getElementById('owner-dock').classList.add('hidden');
+            document.getElementById('appearance-drawer').classList.add('hidden');
+            document.getElementById('appearance-backdrop').classList.add('hidden');
+            document.querySelectorAll('.edit-only').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('[data-editable]').forEach(el => el.contentEditable = 'false');
+          }
 
-          // Embed the current approved content snapshot for a self-contained public site.
+          const clone = document.documentElement.cloneNode(true);
           const stateScript = clone.querySelector('#vhn-saved-state');
           if (stateScript) {
             const safeJSON = JSON.stringify(this.state).replace(/<\/script>/gi, '<\\/script>');
             stateScript.textContent = `\n    window.__VHN_SAVED_STATE__ = ${safeJSON};\n  `;
           }
-
-          // Remove every visible owner/editor entry point from the published artifact.
-          clone.querySelectorAll('#owner-dock, #edit-studio-btn, #crud-modal, #sync-modal, #sync-backdrop, #autosync-modal, #confirm-modal').forEach(el => el.remove());
-          clone.querySelectorAll('.edit-only, [data-owner-control], [onclick*="toggleEditMode"]').forEach(el => el.remove());
-          clone.querySelectorAll('[data-editable]').forEach(el => {
-            el.removeAttribute('contenteditable');
-            el.removeAttribute('data-editable');
-          });
-          clone.querySelectorAll('button[onclick*="openCrudModal"], button[onclick*="openSyncModal"], button[onclick*="openAutoSyncModal"], button[onclick*="runSyncNow"], button[onclick*="toggleAppearanceDrawer"]').forEach(el => el.remove());
           const toastBox = clone.querySelector('#toast-container');
           if (toastBox) toastBox.innerHTML = '';
 
-          // Lock the public copy against accidental activation of the client-side editor.
-          const lockScript = document.createElement('script');
-          lockScript.textContent = `window.addEventListener('DOMContentLoaded',function(){document.documentElement.classList.add('public-view');if(window.VHNApp){VHNApp.toggleEditMode=function(){return false;};VHNApp.setupInlineEditing=function(){return false;};VHNApp.openCrudModal=function(){return false;};VHNApp.openSyncModal=function(){return false;};VHNApp.openAutoSyncModal=function(){return false;};VHNApp.runSyncNow=function(){return false;};VHNApp.toggleAppearanceDrawer=function(){return false;};var originalExec=VHNApp.execCmd;VHNApp.execCmd=function(i){var item=this._cmdList&&this._cmdList[i];if(item&&['Studio','Deploy','Sync','Design'].includes(item.type)){this.closeModals();return false;}return originalExec.call(this,i);};}});`;
-          clone.body.appendChild(lockScript);
-
           const htmlOutput = '<!DOCTYPE html>\n' + clone.outerHTML;
           this.downloadFile('index.html', htmlOutput, 'text/html;charset=utf-8');
-          this.toast('Public visitor version exported. Upload this file, not the local admin master.');
+
+          if (wasEdit) {
+            document.body.classList.add('edit-mode');
+            document.getElementById('owner-dock').classList.remove('hidden');
+            document.querySelectorAll('.edit-only').forEach(el => el.classList.remove('hidden'));
+            this.setupInlineEditing();
+          }
+          this.toast('Standalone index.html exported for GitHub Pages');
         },
 
         backupJSON() {
@@ -4895,26 +4800,5 @@
       window.addEventListener('DOMContentLoaded', () => VHNApp.init());
     })();
   </script>
-
-  <script>
-    (function(){
-      function initPremiumMotion(){
-        const bar=document.getElementById('premium-progress');
-        const updateProgress=()=>{if(!bar)return;const d=document.documentElement;const max=d.scrollHeight-d.clientHeight;bar.style.width=(max>0?(d.scrollTop/max)*100:0)+'%';};
-        window.addEventListener('scroll',updateProgress,{passive:true});updateProgress();
-        const revealTargets=[...document.querySelectorAll('main section, main .surface-card, main #research-modules-grid > *, main #publications-list > *, main #cv-timeline-list > *, main #equipment-matrix-grid > *, main #gallery-grid > *')];
-        revealTargets.forEach((el,i)=>{if(!el.classList.contains('premium-reveal')){el.classList.add('premium-reveal');el.dataset.revealDelay=String(i%4);}});
-        if('IntersectionObserver' in window){
-          const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target);}}),{threshold:.10,rootMargin:'0px 0px -35px 0px'});
-          document.querySelectorAll('.premium-reveal').forEach(el=>observer.observe(el));
-        }else{document.querySelectorAll('.premium-reveal').forEach(el=>el.classList.add('is-visible'));}
-        const metricIds=['kpi-home-citations','kpi-home-hindex','kpi-home-i10','kpi-home-pubs','kpi-pub-citations','kpi-pub-hindex','kpi-pub-total','kpi-pub-featured'];
-        const animateMetric=el=>{if(el.dataset.counted)return;const raw=el.textContent.trim();const target=Number(raw.replace(/[^0-9.]/g,''));if(!Number.isFinite(target)||!target)return;el.dataset.counted='1';el.classList.add('premium-number');const start=performance.now(),duration=1050;const tick=now=>{const p=Math.min(1,(now-start)/duration),ease=1-Math.pow(1-p,4);el.textContent=Math.round(target*ease).toLocaleString();if(p<1)requestAnimationFrame(tick);};requestAnimationFrame(tick);};
-        metricIds.forEach(id=>{const el=document.getElementById(id);if(el)animateMetric(el);});
-      }
-      window.addEventListener('DOMContentLoaded',()=>{initPremiumMotion();setTimeout(initPremiumMotion,500);});
-    })();
-  </script>
-
 </body>
 </html>
